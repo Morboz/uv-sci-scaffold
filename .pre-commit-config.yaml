@@ -1,0 +1,89 @@
+repos:
+  # Python code quality
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.14.1
+    hooks:
+      # Run the formatter
+      - id: ruff-format
+        args: [--config=pyproject.toml]
+      # Run the linter
+      - id: ruff
+        args: [--config=pyproject.toml, --fix]
+
+  # General pre-commit hooks
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: ['--maxkb=1000']
+      - id: check-case-conflict
+      - id: check-docstring-first
+
+  # C++ formatting with clang-format
+  - repo: https://github.com/pocc/pre-commit-hooks
+    rev: v1.3.5
+    hooks:
+      - id: clang-format
+        args: [--style=file, -i]
+        files: \.(cpp|hpp|cc|cxx|h|hh)\$
+        types_or: [c++, c]
+
+  # C++ static analysis with clang-tidy
+  - repo: https://github.com/pocc/pre-commit-hooks
+    rev: v1.3.5
+    hooks:
+      - id: clang-tidy
+        args: [--config-file=.clang-tidy]
+        files: \.(cpp|hpp|cc|cxx|h|hh)\$
+        types_or: [c++, c]
+        additional_dependencies:
+          - clang-tidy
+
+  # CMake formatting (temporarily disabled due to config issues)
+  # - repo: https://github.com/cheshirekow/cmake-format-precommit
+  #   rev: v0.6.13
+  #   hooks:
+  #     - id: cmake-format
+  #       args: [--config-files=.cmake-format]
+  #     - id: cmake-lint
+  #       args: [--config-files=.cmake-format]
+
+  # Security scanning for Python
+  - repo: https://github.com/PyCQA/bandit
+    rev: 1.7.10
+    hooks:
+      - id: bandit
+        args: [-c, pyproject.toml]
+        additional_dependencies: ["bandit[toml]"]
+
+  # Type checking with mypy (optional)
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.15.0
+    hooks:
+      - id: mypy
+        additional_dependencies: [types-requests]
+        args: [--config-file=pyproject.toml]
+        files: ^src/python/.*\.py$
+
+# Configuration for pre-commit
+default_stages: [pre-commit]
+fail_fast: false
+
+# CI configuration
+ci:
+  autofix_commit_msg: |
+    [pre-commit.ci] auto fixes from pre-commit.com hooks
+
+    for more information, see https://pre-commit.ci
+  autofix_prs: true
+  autoupdate_branch: ''
+  autoupdate_commit_msg: '[pre-commit.ci] pre-commit autoupdate'
+  autoupdate_schedule: weekly
+  skip: []
+  submodules: false

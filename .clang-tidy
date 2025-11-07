@@ -1,0 +1,49 @@
+# clang-tidy configuration for sci-lib-demo
+Checks: >
+  *,
+  -abseil-string-find-straw-not-null,
+  -cppcoreguidelines-avoid-magic-numbers,
+  -cppcoreguidelines-pro-bounds-pointer-arithmetic,
+  -cppcoreguidelines-pro-type-reinterpret-cast,
+  -google-readability-namespace-comments,
+  -hicpp-no-array-decay,
+  -llvm-header-guard,
+  -modernize-use-trailing-return-type,
+  -readability-identifier-length
+
+WarningsAsErrors: >
+  bugprone-assert-side-effect,
+  bugprone-dangling-handle,
+  bugprone-integer-division,
+  bugprone-lambda-function-name,
+  bugprone-misplaced-widening-cast,
+  bugprone-suspicious-missing-comma,
+  bugprone-suspicious-string-compare,
+  bugprone-undefined-memory-manipulation,
+  bugprone-use-after-move,
+  cert-dcl03-c,
+  cert-dcl50-cpp,
+  cert-dcl54-cpp,
+  cert-err09-cpp,
+  cert-flp30-c,
+  cert-msc30-c,
+  cert-msc50-cpp,
+  misc-non-copyable-objects,
+  modernize-use-nullptr,
+  readability-delete-null-pointer
+
+CheckOptions:
+  - key: readability-identifier-naming.ClassCase
+    value: CamelCase
+  - key: readability-identifier-naming.FunctionCase
+    value: lower_case
+  - key: readability-identifier-naming.VariableCase
+    value: lower_case
+  - key: readability-identifier-naming.ParameterCase
+    value: lower_case
+  - key: readability-identifier-naming.MemberCase
+    value: lower_case
+  - key: readability-identifier-naming.ConstantCase
+    value: UPPER_CASE
+  - key: readability-identifier-naming.EnumConstantCase
+    value: UPPER_CASE

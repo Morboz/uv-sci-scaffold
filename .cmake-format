@@ -1,0 +1,23 @@
+# cmake-format configuration
+
+line_width = 100
+tab_size = 4
+max_subargs_per_line = 4
+separate_ctrl_name_with_space = false
+dangle_parens = false
+command_case = 'lower'
+layout_passes = {}
+section_order = ['options', 'onevalue', 'multiline']
+section_markers = []
+always_wrap = []
+never_wrap = []
+enable_markup = false
+bullet_char = '*'
+enum_char = '.'
+separate_fn_name_with_space = false
+single_line_fn = true
+single_line_class = true
+max_args_per_line = 5
+first_arg_is_same_line = true
+last_arg_is_same_line = true
+command_case_dict = {}

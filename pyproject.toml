@@ -1,0 +1,61 @@
+[project]
+name = "sci-lib-demo"
+version = "0.1.0"
+description = "A high-performance scientific computing library with C++ core and Python interface"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy"]
+
+[build-system]
+requires = ["scikit-build-core"]
+build-backend = "scikit_build_core.build"
+
+[tool.scikit-build]
+build-dir = "build/{wheel_tag}"
+cmake.build-type = "Release"
+cmake.args = ["-DCMAKE_BUILD_TYPE=Release"]
+wheel.install-dir = "sci_lib_demo"
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "B", "C90", "UP"]
+ignore = ["E501", "B008"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["sci_lib_demo"]
+
+[tool.bandit]
+exclude_dirs = ["build", "dist", "tests"]
+skips = ["B101", "B601"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+warn_unreachable = true
+strict_equality = true
+mypy_path = "src/python"
+
+[tool.cibuildwheel]
+build = "cp310-* cp311-* cp312-*"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4.2",
+    "ruff>=0.14.1",
+    "pre-commit>=4.1.0",
+    "bandit>=1.7.10",
+    "mypy>=1.15.0",
+    "types-requests>=2.32.0",
+]
